@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Josh's Blog{% endblock %}</title>
+    <meta name="description" content="{% block description %}Personal projects by Josh Vieira{% endblock %}">
+    <meta name="author" content="Josh Vieira">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='blue-penguin/screen.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='blue-penguin/pygments.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='blue-penguin/print.css') }}" media="print">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li{% if active == 'home' %} class="selected"{% endif %}><a href="{{ url_for('home') }}">Home</a></li>
+                <li{% if active == 'about' %} class="selected"{% endif %}><a href="{{ url_for('about') }}">About</a></li>
+            </ul>
+        </nav>
+        <div class="header_box">
+            <h1><a href="{{ url_for('home') }}">Josh's Blog</a></h1>
+        </div>
+    </header>
+    <div id="wrapper">
+        <div id="content">
+{% block content %}{% endblock %}
+        </div>
+        <div class="clear"></div>
+    </div>
+</body>
+</html>

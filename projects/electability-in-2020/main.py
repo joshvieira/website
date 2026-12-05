@@ -14,7 +14,6 @@ YMAX_DEMS = 1.0
 YMAX_PRES = 1.0
 YMIN_PROB = 0.4
 YMAX_PROB = 0.9
-LOC_LEGEND = 220
 PLOT_WIDTH = 1000
 PLOT_HEIGHT = 420
 
@@ -63,7 +62,8 @@ def gen_dems():
     p = figure(
         title='Probability of receiving Democratic Party nomination',
         x_axis_type="datetime",
-        width=PLOT_WIDTH,
+        sizing_mode="stretch_width",
+        max_width=PLOT_WIDTH,
         height=PLOT_HEIGHT,
         y_range=(0, YMAX_DEMS),
         toolbar_location='above',
@@ -107,11 +107,11 @@ def gen_dems():
 
     legend = Legend(
         items=legend_list,
-        location=(0, LOC_LEGEND),
+        ncols=2,
         **legend_options
     )
 
-    p.add_layout(legend, 'right')
+    p.add_layout(legend, 'below')
     p.toolbar.logo = None
 
     return p
@@ -123,7 +123,8 @@ def gen_prob(x_range):
         title="Probability of winning presidency if chosen as nominee",
         x_axis_type="datetime",
         x_range=x_range,
-        width=PLOT_WIDTH,
+        sizing_mode="stretch_width",
+        max_width=PLOT_WIDTH,
         height=PLOT_HEIGHT,
         y_range=(YMIN_PROB, YMAX_PROB),
         toolbar_location='above',
@@ -167,11 +168,11 @@ def gen_prob(x_range):
 
     legend = Legend(
         items=legend_list,
-        location=(0, LOC_LEGEND),
+        ncols=2,
         **legend_options
     )
 
-    p.add_layout(legend, 'right')
+    p.add_layout(legend, 'below')
     p.toolbar.logo = None
 
     return p
@@ -184,7 +185,8 @@ doc.add_root(
         dems,
         Spacer(height=25),
         prob,
-        name='cols'
+        name='cols',
+        sizing_mode='stretch_width',
     )
 )
 doc.title = 'Estimating electability from betting markets'

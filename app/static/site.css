@@ -1,0 +1,38 @@
+/* Site-specific additions on top of the blue-penguin theme */
+
+/* wide equations scroll instead of widening the page */
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* phones and narrow windows: single column */
+@media (max-width: 640px) {
+    header, #wrapper {
+        min-width: 0;
+    }
+    nav ul {
+        margin-left: 0;
+    }
+    nav a {
+        padding-top: 1.5em;
+    }
+    header .header_box {
+        padding-top: 1.5em;
+    }
+    .date {
+        float: none;
+        width: auto;
+        font-size: 1.1em;
+        margin: 0 0 .5em;
+    }
+    .post {
+        margin-left: 0;
+    }
+    .page {
+        margin: 0;
+    }
+    .post p {
+        text-align: left;
+    }
+}

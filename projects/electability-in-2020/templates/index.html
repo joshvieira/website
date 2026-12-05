@@ -2,15 +2,23 @@
 
 <!-- goes in head -->
 {% block preamble %}
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="shortcut icon" type="image/png" href="/favicon.png">
-<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-<meta name="description" content="" />
-<meta name="author" content="Josh Vieira" />
-<link rel="stylesheet" href='electability-in-2020/static/screen.css' type="text/css" />
-<link rel="stylesheet" href='electability-in-2020/static/pygments.css' type="text/css" />
-<link rel="stylesheet" href='electability-in-2020/static/print.css' type="text/css" media="print" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimating the electability of 2020 presidential candidates from betting markets">
+<meta name="author" content="Josh Vieira">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/blue-penguin/screen.css">
+<link rel="stylesheet" href="/static/blue-penguin/pygments.css">
+<link rel="stylesheet" href="/static/blue-penguin/print.css" media="print">
+<link rel="stylesheet" href="/static/site.css">
+<script>
+    MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 {% endblock %}
 
 <!-- goes in body -->
@@ -18,8 +26,8 @@
 <header>
     <nav>
         <ul>
-            <li><a href="https://joshvieira.com">Home</a></li>
-            <li><a href="https://joshvieira.com/about">About</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
         </ul>
     </nav>
     <div class="header_box">
@@ -31,7 +39,7 @@
         <h4 class="date">Jan 29, 2020</h4>
         <article class="post">
             <h2 class="title">
-                <a href="https://joshvieira.com/plot/electability-in-2020" rel="bookmark"
+                <a href="/plot/electability-in-2020" rel="bookmark"
                     title="Permanent Link to &quot;electability in 2020.&quot;">What might betting markets tell us about
                     electability?</a>
             </h2>
@@ -50,7 +58,7 @@
                 The charts below show how major candidates' nomination probabilities and conditional probabilities
                 have evolved through time.
             </p>
-            <p>{{ embed(roots.cols) }}</p>
+            <div>{{ embed(roots.cols) }}</div>
             <h4>Technical details:</h4>
             <p>
                 Betting market contract data is pulled every 5 minutes using the predictit API. Daily averages of
@@ -101,75 +109,10 @@
                 prevents pure arbitrage, allowing for prices to drift far from their fair value.
                 As two experts commented on Twitter,
             </p>
-            <img src="electability-in-2020/static/twitter_natesilver.png" alt="" width="525">
-            <script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
-                    var align = "center",
-                        indent = "0em",
-                        linebreak = "false";
-
-                    if (false) {
-                        align = (screen.width < 768) ? "left" : align;
-                        indent = (screen.width < 768) ? "0em" : indent;
-                        linebreak = (screen.width < 768) ? 'true' : linebreak;
-                    }
-
-                    var mathjaxscript = document.createElement('script');
-                    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
-                    mathjaxscript.type = 'text/javascript';
-                    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
-
-                    var configscript = document.createElement('script');
-                    configscript.type = 'text/x-mathjax-config';
-                    configscript[(window.opera ? "innerHTML" : "text")] =
-                        "MathJax.Hub.Config({" +
-                        "    config: ['MMLorHTML.js']," +
-                        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
-                        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
-                        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
-                        "    displayAlign: '" + align + "'," +
-                        "    displayIndent: '" + indent + "'," +
-                        "    showMathMenu: true," +
-                        "    messageStyle: 'normal'," +
-                        "    tex2jax: { " +
-                        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
-                        "        displayMath: [ ['$$','$$'] ]," +
-                        "        processEscapes: true," +
-                        "        preview: 'TeX'," +
-                        "    }, " +
-                        "    'HTML-CSS': { " +
-                        "        availableFonts: ['STIX', 'TeX']," +
-                        "        preferredFont: 'STIX'," +
-                        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
-                        "        linebreaks: { automatic: " + linebreak + ", width: '90% container' }," +
-                        "    }, " +
-                        "}); " +
-                        "if ('default' !== 'default') {" +
-                        "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
-                        "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
-                        "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                        "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                        "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                        "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-                        "});" +
-                        "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
-                        "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
-                        "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                        "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                        "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                        "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-                        "});" +
-                        "}";
-
-                    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
-                    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
-                }
-            </script>
+            <img src="electability-in-2020/static/twitter_natesilver.png" alt="Tweets about PredictIt pricing" width="525">
 
             <div class="clear"></div>
 
-            <div class="info">
-                <a href="/">posted at 00:00</a>
-            </div>
         </article>
     </div>
     <div class="clear"></div>

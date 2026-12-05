@@ -1,41 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-        <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Josh's Blog | Optimal betting when odds are random</title>
-    <link rel="shortcut icon" type="image/png" href="/favicon.png">
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/screen.css') }} type="text/css" />
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/pygments.css') }} type="text/css" />
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/print.css') }} type="text/css" media="print" />
-    <meta name="description" content="" />
-    <meta name="author" content="Josh Vieira" />
-
-</head>
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href={{ url_for('about') }}>About</a></li>
-            </ul>
-        </nav>
-        <div class="header_box">
-            <h1><a href="/">Josh's Blog</a></h1>
-        </div>
-    </header>
-    <div id="wrapper">
-        <div id="content">            <h4 class="date">Sep 08, 2022</h4>
-
+{% extends "base.html" %}
+{% block title %}Josh's Blog | Optimal betting when odds are random{% endblock %}
+{% block description %}How much should you bet when you don't know what the odds are? With an application to financial markets.{% endblock %}
+{% block head %}{% include "partials/mathjax.html" %}{% endblock %}
+{% block content %}
+            <h4 class="date">Sep 08, 2022</h4>
             <article class="post">
                 <h2 class="title">
-                    <a href="/optimal-betting-when-odds-are-random" rel="bookmark" title="Permanent Link to &quot;Optimal betting when odds are random&quot;">Optimal betting when odds are random</a>
+                    <a href="{{ url_for('kelly_betting') }}" rel="bookmark">Optimal betting when odds are random</a>
                 </h2>
-
-                
-                
-
                 <p>Since 1956, much has been written about optimal betting strategies for a gambler who is faced with an infinite
 sequence of profitable bets. 
 Here I will briefly describe the “Kelly criterion” for optimal bet sizes and
@@ -144,7 +116,7 @@ E\{\log_{}(\text{wealth})\}&amp;=E\{p\log_{}(1+Yf)+q\log_{}(1-f)\} \\
 \end{align}</div>
 <p>Solving numerically for the even-expected-odds case <span class="math">\((b=1)\)</span> for various <span class="math">\(p\)</span> and <span class="math">\(\alpha\)</span> gives 
 the following plot for <span class="math">\(f^*\)</span>. Also included is the same plot for the discrete random odds case.</p>
-<p><img alt="image" src={{ url_for("static", filename="bet_fraction_plot.png") }}></p>
+<p><img alt="Optimal bet size as a function of alpha, discrete and continuous random odds" src="{{ url_for('static', filename='bet_fraction_plot.png') }}"></p>
 <p>Notice that as <span class="math">\(\alpha \to 0\)</span> the optimal bet amounts converge to the corresponding fixed-odds optimal bet amounts. 
 In the case of <span class="math">\(p=75\%\)</span>, we can see from the chart that the optimal amount to bet is <span class="math">\(50\%\)</span> with fixed odds, 
 and following the solid green line to <span class="math">\(\alpha=1.00\)</span>, the optimal bet amount in the discrete random odds case 
@@ -179,76 +151,6 @@ and extended the idea to two cases in which odds are a random variable with expe
 <p>The length of the interval is linked to the variance of the odds and inversely to the growth-rate optimal bet amount <span class="math">\(f^*\)</span>. </p>
 <p>For large <span class="math">\(\alpha\)</span> relative to <span class="math">\(b\)</span>, <span class="math">\(f^*\)</span> can vary greatly depending on how the odds are actually distributed, 
 something which can be seen in the plot and in the application to options trading in the final section.</p>
-<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
-    var align = "center",
-        indent = "0em",
-        linebreak = "false";
-
-    if (false) {
-        align = (screen.width < 768) ? "left" : align;
-        indent = (screen.width < 768) ? "0em" : indent;
-        linebreak = (screen.width < 768) ? 'true' : linebreak;
-    }
-
-    var mathjaxscript = document.createElement('script');
-    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
-    mathjaxscript.type = 'text/javascript';
-    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
-
-    var configscript = document.createElement('script');
-    configscript.type = 'text/x-mathjax-config';
-    configscript[(window.opera ? "innerHTML" : "text")] =
-        "MathJax.Hub.Config({" +
-        "    config: ['MMLorHTML.js']," +
-        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
-        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
-        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
-        "    displayAlign: '"+ align +"'," +
-        "    displayIndent: '"+ indent +"'," +
-        "    showMathMenu: true," +
-        "    messageStyle: 'normal'," +
-        "    tex2jax: { " +
-        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
-        "        displayMath: [ ['$$','$$'] ]," +
-        "        processEscapes: true," +
-        "        preview: 'TeX'," +
-        "    }, " +
-        "    'HTML-CSS': { " +
-        "        availableFonts: ['STIX', 'TeX']," +
-        "        preferredFont: 'STIX'," +
-        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
-        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
-        "    }, " +
-        "}); " +
-        "if ('default' !== 'default') {" +
-            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
-                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
-                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-            "});" +
-            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
-                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
-                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-            "});" +
-        "}";
-
-    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
-    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
-}
-</script>
                 <div class="clear"></div>
-
-                <div class="info">
-                    <a href={{ url_for("kelly_betting") }}>posted at 00:00</a>
-                </div>
             </article>
-        </div>
-        <div class="clear"></div>
-    </div>
-</body>
-</html>
+{% endblock %}
