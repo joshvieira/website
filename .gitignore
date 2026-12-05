@@ -3,11 +3,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# pycharm stuff
+# editor / OS stuff
 .idea
+.vscode/
+.DS_Store
 
-# Config files
-#*config.py
+# raw data downloads
+*.json.gz
 
 # C extensions
 *.so
