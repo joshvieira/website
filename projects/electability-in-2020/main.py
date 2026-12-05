@@ -3,11 +3,11 @@ from bokeh.layouts import row, column, widgetbox, Spacer
 from bokeh.models import ColumnDataSource, HoverTool, Legend
 from bokeh.plotting import figure, curdoc, show, output_file
 from bokeh.palettes import Category10 as clr_palette
-import redis
-import pickle
+from pathlib import Path
 
-from cfg.config import get_redis_host_and_port
 
+# frozen snapshot of daily PredictIt prices; collection stopped in 2020
+DATA_DIR = Path(__file__).parent / 'data'
 
 CUTOFF = 0.15  # minimum required contract price in democratic candidate market in order to show probability
 YMAX_DEMS = 1.0
@@ -18,10 +18,14 @@ LOC_LEGEND = 220
 PLOT_WIDTH = 1000
 PLOT_HEIGHT = 420
 
-with redis.Redis(**get_redis_host_and_port()) as r:
-    dems_d = pickle.loads(r.get('dems_d'))
-    pres_d = pickle.loads(r.get('pres_d'))
-    prob_d = pickle.loads(r.get('prob_d'))
+
+def read_daily(name):
+    return pd.read_csv(DATA_DIR / f'{name}.csv', index_col='tstamp', parse_dates=['tstamp'])
+
+
+dems_d = read_daily('dems_d')
+pres_d = read_daily('pres_d')
+prob_d = read_daily('prob_d')
 
 tmp = prob_d.pop('Donald Trump')
 prob_d = prob_d.mask(dems_d < CUTOFF)
