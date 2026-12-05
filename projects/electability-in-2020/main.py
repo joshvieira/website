@@ -1,7 +1,7 @@
 import pandas as pd
-from bokeh.layouts import row, column, widgetbox, Spacer
+from bokeh.layouts import column, Spacer
 from bokeh.models import ColumnDataSource, HoverTool, Legend
-from bokeh.plotting import figure, curdoc, show, output_file
+from bokeh.plotting import figure, curdoc
 from bokeh.palettes import Category10 as clr_palette
 from pathlib import Path
 
@@ -63,8 +63,8 @@ def gen_dems():
     p = figure(
         title='Probability of receiving Democratic Party nomination',
         x_axis_type="datetime",
-        plot_width=PLOT_WIDTH,
-        plot_height=PLOT_HEIGHT,
+        width=PLOT_WIDTH,
+        height=PLOT_HEIGHT,
         y_range=(0, YMAX_DEMS),
         toolbar_location='above',
         name='dems'
@@ -100,10 +100,9 @@ def gen_dems():
 
             mode='mouse',
 
-            toggleable=False
+            visible=False
         ))
 
-        i += 1
         legend_list.append((name, [g]))
 
     legend = Legend(
@@ -124,8 +123,8 @@ def gen_prob(x_range):
         title="Probability of winning presidency if chosen as nominee",
         x_axis_type="datetime",
         x_range=x_range,
-        plot_width=PLOT_WIDTH,
-        plot_height=PLOT_HEIGHT,
+        width=PLOT_WIDTH,
+        height=PLOT_HEIGHT,
         y_range=(YMIN_PROB, YMAX_PROB),
         toolbar_location='above',
         name='prob'
@@ -161,10 +160,9 @@ def gen_prob(x_range):
 
             mode='mouse',
 
-            toggleable=False
+            visible=False
         ))
 
-        i += 1
         legend_list.append((name, [g]))
 
     legend = Legend(

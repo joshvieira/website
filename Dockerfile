@@ -1,21 +1,13 @@
-FROM continuumio/miniconda3:latest
+FROM python:3.12-slim
 
-# Create the conda environment:
-COPY cfg/conda.yml /tmp/
-RUN conda env create -f /tmp/conda.yml
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-# Install tmux
-RUN apt-get update && apt install -y tmux
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-# Create the root project directory
-# Using VOLUME vs COPY so changes to code base will not require recreating the whole image
+# Code is bind-mounted at /website by docker compose (see docker-compose.yml),
+# so code changes need a container restart, not an image rebuild.
 ENV WORKDIR=/website
-RUN mkdir -p $WORKDIR
-VOLUME $WORKDIR
-
-# Activate virtual environment on login
-RUN echo "source activate webenv" > ~/.bashrc
-ENV PATH /opt/conda/envs/webenv/bin:$PATH
-ENV PYTHONPATH "${PYTHONPATH}:${WORKDIR}"
-
-WORKDIR $WORKDIR
+ENV PYTHONPATH=/website
+WORKDIR /website
