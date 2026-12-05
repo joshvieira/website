@@ -18,6 +18,6 @@ Changes reach the production server only through git:
 
 1. Edit in a local clone and open a PR against `master`.
 2. Merge it (this repo allows rebase merges only).
-3. On the server, `cd ~/src/website && git pull --ff-only`, then restart with `docker compose -p website up -d` if needed. Keep `-p website` so the existing `website_pgdata` / `website_redisdata` volumes stay attached.
+3. On the server, `cd ~/src/website && git pull --ff-only`, then restart with `docker compose -p website up -d --remove-orphans` if needed. Always pass `-p website` so compose manages the existing containers.
 
 Do not edit files directly on the server.
