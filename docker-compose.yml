@@ -64,9 +64,9 @@ services:
       - --prefix=/plot
       - --use-xheaders
       - --allow-websocket-origin=www.joshvieira.com
+      - --allow-websocket-origin=joshvieira.com
     ports:
-      - target: 5006
-        published: 5006
+      - "127.0.0.1:5006:5006"
     volumes:
       - .:/website
 
