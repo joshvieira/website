@@ -1,0 +1,9 @@
+# runtime dependencies for the web-image (Python 3.12); bump deliberately
+bokeh==3.10.2
+flask==3.1.3
+gunicorn==27.0.1
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+python-dotenv==1.2.4
+scipy==1.18.1
