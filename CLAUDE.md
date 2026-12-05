@@ -18,6 +18,10 @@ Changes reach the production server only through git:
 
 1. Edit in a local clone and open a PR against `master`.
 2. Merge it (this repo allows rebase merges only).
-3. On the server, `cd ~/src/website && git pull --ff-only`, then restart with `docker compose -p website up -d --remove-orphans` if needed. Always pass `-p website` so compose manages the existing containers.
+3. On the server: `cd ~/src/website && git pull --ff-only`, then
+   - code or template changes: `docker compose -p website restart` (Gunicorn and Bokeh load code only at startup; the code is bind-mounted, so no rebuild is needed)
+   - `Dockerfile` / `requirements.txt` changes: `docker compose -p website build && docker compose -p website up -d`
+   - compose changes: `docker compose -p website up -d --remove-orphans`
+   Always pass `-p website`.
 
 Do not edit files directly on the server.
