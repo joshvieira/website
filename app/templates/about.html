@@ -1,31 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Josh's Blog | About</title>
-    <link rel="shortcut icon" type="image/png" href="/favicon.png">
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/screen.css') }} type="text/css" />
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/pygments.css') }} type="text/css" />
-    <link rel="stylesheet" href={{ url_for('static', filename='blue-penguin/print.css') }} type="text/css" media="print" />
-    <meta name="description" content="" />
-    <meta name="author" content="Josh Vieira" />
-</head>
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li class="selected"><a href={{ url_for('about') }}>About</a></li>
-            </ul>
-        </nav>
-        <div class="header_box">
-            <h1><a href="/">Josh's Blog</a></h1>
-        </div>
-    </header>
-    <div id="wrapper">
-        <div id="content">
+{% extends "base.html" %}
+{% set active = 'about' %}
+{% block title %}Josh's Blog | About{% endblock %}
+{% block content %}
             <div class="page">
                 <h1>About</h1>
                 <p>Hello! Welcome to my website of personal projects.</p>
@@ -34,9 +10,4 @@
 <p>Feel free to reach out to me at josh.vieira[at]protonmail[dot]com with any questions.</p>
 <p>-Josh</p>
             </div>
-
-        </div>
-        <div class="clear"></div>
-    </div>
-</body>
-</html>
+{% endblock %}
