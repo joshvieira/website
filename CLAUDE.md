@@ -22,6 +22,7 @@ Changes reach the production server only through git:
    - code or template changes: `docker compose -p website restart` (Gunicorn and Bokeh load code only at startup; the code is bind-mounted, so no rebuild is needed)
    - `Dockerfile` / `requirements.txt` changes: `docker compose -p website build && docker compose -p website up -d`
    - compose changes: `docker compose -p website up -d --remove-orphans`
+   - nginx config (`deploy/nginx/`): see `deploy/README.md` (the user runs the sudo steps)
    Always pass `-p website`.
 
 Do not edit files directly on the server.

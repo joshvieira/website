@@ -36,3 +36,13 @@ mjx-container[display="true"] {
         text-align: left;
     }
 }
+
+/* VIX curve page: the embedded chart uses the full content width */
+.vix-curve {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+.vix-curve .chart-status {
+    color: #666;
+    font-style: italic;
+}
