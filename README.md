@@ -5,6 +5,10 @@ Two Docker containers run behind Nginx:
 1. **web**: Flask app served by Gunicorn (`app/`)
 2. **bokeh**: Bokeh server for the interactive electability chart (`projects/electability-in-2020/`)
 
+The [VIX futures curve](https://joshvieira.com/vix-curve) page embeds a Bokeh app that runs
+from the [rainmaker](https://github.com/joshvieira/rainmaker) repo; nginx proxies `/apps/` to it.
+`deploy/` has the nginx config and how other repos' services plug in.
+
 The electability chart reads a frozen snapshot of daily PredictIt prices in
 `projects/electability-in-2020/data/`; data collection stopped in 2020.
 

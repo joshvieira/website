@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Josh's Blog | VIX futures curve{% endblock %}
+{% block description %}The VIX futures curve on any day since 2004, next to spot VIX and what VIX actually did afterwards.{% endblock %}
+{% block content %}
+            <div class="vix-curve">
+                <p>
+                    The VIX futures curve on any trading day since 2004, against spot VIX and, behind it,
+                    what VIX actually went on to do. Drag the slider, press Play, or click the history chart
+                    to jump to a date; click legend entries to show or hide a series. Data is updated every weekday morning.
+                </p>
+                <div id="vix-curve-app">
+                    <p id="vix-curve-status" class="chart-status">Loading the chart…</p>
+                    {{ script|safe }}
+                </div>
+            </div>
+            <script>
+                // the chart is served by a separate app; say so if it doesn't show up
+                (function () {
+                    var box = document.getElementById("vix-curve-app");
+                    var status = document.getElementById("vix-curve-status");
+                    var done = function () { return box.querySelector("div"); };  // Bokeh adds a div for its root
+                    new MutationObserver(function (_, obs) {
+                        if (done()) { status.remove(); obs.disconnect(); }
+                    }).observe(box, { childList: true, subtree: true });
+                    setTimeout(function () {
+                        if (!done()) { status.textContent = "The chart couldn't be loaded right now. Please try again later."; }
+                    }, 20000);
+                })();
+            </script>
+{% endblock %}
